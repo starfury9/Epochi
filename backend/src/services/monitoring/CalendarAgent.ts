@@ -133,7 +133,21 @@ export class CalendarAgent {
     this.isRunning = false;
     this.stats.isRunning = false;
 
+    // Clear processed events cache on stop
+    this.processedEvents.clear();
+    console.log('🧹 Cleared processed events cache');
+
     console.log('✅ Calendar Agent stopped');
+  }
+
+  /**
+   * Clear the processed events cache (allows re-processing events)
+   */
+  clearProcessedCache(): void {
+    this.processedEvents.clear();
+    this.transactionQueue.clear();
+    this.stats.totalChecks = 0;
+    console.log('🧹 Cache and queue cleared');
   }
 
   /**
